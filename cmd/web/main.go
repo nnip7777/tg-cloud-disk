@@ -93,7 +93,12 @@ func handleIndex(w http.ResponseWriter, r *http.Request) {
 		dirPath += "/"
 	}
 
-	files, _ := db.ListDir(dirPath)
+	files, err := db.ListDir(dirPath)
+	if err != nil {
+		log.Printf("ListDir(%q) error: %v", dirPath, err)
+	} else {
+		log.Printf("ListDir(%q) returned %d files", dirPath, len(files))
+	}
 
 	var totalSize int64
 	var items string
@@ -202,7 +207,12 @@ func handleFiles(w http.ResponseWriter, r *http.Request) {
 	if !strings.HasSuffix(dirPath, "/") {
 		dirPath += "/"
 	}
-	files, _ := db.ListDir(dirPath)
+	files, err := db.ListDir(dirPath)
+	if err != nil {
+		log.Printf("handleFiles ListDir(%q) error: %v", dirPath, err)
+	} else {
+		log.Printf("handleFiles ListDir(%q) returned %d files", dirPath, len(files))
+	}
 	var result []map[string]interface{}
 	for _, f := range files {
 		result = append(result, map[string]interface{}{

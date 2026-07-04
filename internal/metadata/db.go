@@ -3,6 +3,7 @@ package metadata
 import (
 	"database/sql"
 	"fmt"
+	"log"
 	"time"
 
 	_ "github.com/mattn/go-sqlite3"
@@ -194,10 +195,13 @@ func (db *DB) DeleteFile(id string) error {
 }
 
 func (db *DB) ListDir(dirPath string) ([]*File, error) {
+	p1 := dirPath + "%"
+	p2 := dirPath + "%/%"
+	log.Printf("ListDir: dirPath=%q, p1=%q, p2=%q", dirPath, p1, p2)
 	rows, err := db.conn.Query(
 		`SELECT id, name, path, size, mime_type, created_at, updated_at, block_count, raid_level, replicas, block_size
 		 FROM files WHERE path LIKE ? AND path NOT LIKE ?`,
-		dirPath+"%", dirPath+"%/%",
+		p1, p2,
 	)
 	if err != nil {
 		return nil, err
