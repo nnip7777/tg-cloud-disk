@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TG Cloud Disk</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <div class="header-left">
+                <button id="back-btn" class="icon-btn hidden" onclick="goBack()">
+                    ‹
+                </button>
+                <h1 id="title">Мои файлы</h1>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="loadFiles()">↻</button>
+            </div>
+        </div>
+
+        <div id="breadcrumb" class="breadcrumb">
+            <span class="crumb" onclick="navigateTo('/')">Хранилище</span>
+        </div>
+
+        <div class="action-bar">
+            <button class="action-btn primary" onclick="uploadFile('file')">
+                ⬆ Загрузить файл
+            </button>
+            <button class="action-btn" onclick="uploadFile('image')">
+                🖼 Фото
+            </button>
+            <button class="action-btn" onclick="createFolder()">
+                📁 Папка
+            </button>
+        </div>
+
+        <div id="file-list" class="file-list">
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Загрузка...</p>
+            </div>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon">📂</div>
+            <h3>Папка пуста</h3>
+            <p>Нажмите "Загрузить файл" чтобы добавить</p>
+        </div>
+
+        <div id="drop-zone" class="drop-zone hidden">
+            <div class="drop-zone-content">
+                <div class="drop-icon">⬆</div>
+                <p>Перетащите файлы сюда</p>
+            </div>
+        </div>
+
+        <div id="stats-bar" class="stats-bar">
+            <span id="stats-text">Загрузка...</span>
+        </div>
+    </div>
+
+    <div id="context-menu" class="modal hidden">
+        <div class="modal-overlay" onclick="hideContextMenu()"></div>
+        <div class="modal-content">
+            <div class="modal-handle"></div>
+            <h2 id="context-title">Действия</h2>
+            <button class="menu-item" onclick="downloadItem()">⬇️ Скачать</button>
+            <button class="menu-item" onclick="renameItem()">✏️ Переименовать</button>
+            <button class="menu-item" onclick="showInfo()">ℹ️ Информация</button>
+            <button class="menu-item danger" onclick="deleteItem()">🗑️ Удалить</button>
+            <button class="menu-item cancel" onclick="hideContextMenu()">Отмена</button>
+        </div>
+    </div>
+
+    <div id="progress-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content progress-content">
+            <div class="modal-handle"></div>
+            <h2 id="progress-title">Загрузка...</h2>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="progress-text">0%</p>
+        </div>
+    </div>
+
+    <input type="file" id="file-input" style="display: none" onchange="handleFileSelect(event)">
+    <input type="file" id="image-input" accept="image/*" style="display: none" onchange="handleFileSelect(event)">
+
+    <script src="app.js"></script>
+</body>
+</html>

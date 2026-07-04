@@ -1,0 +1,37 @@
+telegram:
+  api_id: 12345
+  api_hash: "your_hash"
+  phone: "+79001234567"
+
+storage:
+  raid_level: "raid1"  #raid1 или raid10
+  replicas: 2          # количество копий (для RAID 1)
+  stripe_size: 536870912  # 512MB (для RAID 10)
+  block_size: 262144    # 256KB (глобальный размер блока для дедупа)
+
+  carriers:
+    - id: "ch1"
+      name: "Основное хранилище"
+      chat_id: -1001234567890
+      folder_id: null
+      max_capacity: 2147483648  # 2GB
+      block_size: null           # использовать глобальный (256KB)
+    - id: "ch2"
+      name: "Бэкап"
+      chat_id: -1001234567891
+      folder_id: null
+      max_capacity: 2147483648
+      block_size: 524288        # 512KB (override для этого носителя)
+    - id: "ch3"
+      name: "Архив"
+      chat_id: -1001234567892
+      folder_id: null
+      max_capacity: 2147483648
+      block_size: 1048576       # 1MB (для больших файлов)
+
+  cache:
+    max_size: 10737418240  # 10GB local cache
+    eviction: lru
+
+mount_point: "/mnt/tgcloud"
+db_path: "tgcloud.db"

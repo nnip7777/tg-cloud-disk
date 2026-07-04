@@ -1,0 +1,61 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --bg: var(--tg-theme-bg-color, #fff);
+    --text: var(--tg-theme-text-color, #000);
+    --hint: var(--tg-theme-hint-color, #999);
+    --btn: var(--tg-theme-button-color, #2481cc);
+    --btn-text: var(--tg-theme-button-text-color, #fff);
+    --border: var(--tg-theme-separator-color, #e0e0e0);
+    --secondary: var(--tg-theme-secondary-bg-color, #f1f1f1);
+}
+body { font-family: -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+.header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.header-left { display: flex; align-items: center; gap: 8px; }
+.header h1 { font-size: 18px; font-weight: 600; }
+.icon-btn { width: 36px; height: 36px; border: none; background: transparent; border-radius: 50%; font-size: 20px; color: var(--btn); cursor: pointer; }
+
+.breadcrumb { padding: 8px 16px; font-size: 13px; color: var(--hint); background: var(--secondary); }
+.crumb { color: var(--btn); font-weight: 500; }
+
+.action-bar { display: flex; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.action-btn { flex: 1; padding: 10px; border: 1px solid var(--border); background: var(--bg); border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer; }
+.action-btn.primary { background: var(--btn); color: var(--btn-text); border-color: var(--btn); }
+.action-btn:active { opacity: 0.8; }
+
+.file-list { padding: 8px 0; }
+.file-item { display: flex; align-items: center; padding: 12px 16px; gap: 12px; cursor: pointer; }
+.file-item:active { background: var(--secondary); }
+.file-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.file-info { flex: 1; min-width: 0; }
+.file-name { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-meta { font-size: 12px; color: var(--hint); margin-top: 2px; }
+.file-action { width: 32px; height: 32px; border: none; background: transparent; font-size: 18px; color: var(--hint); cursor: pointer; border-radius: 50%; }
+
+.loading { display: flex; flex-direction: column; align-items: center; padding: 40px; color: var(--hint); }
+.spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--btn); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 60px 20px; color: var(--hint); text-align: center; }
+.empty-icon { font-size: 48px; margin-bottom: 12px; }
+.empty-state h3 { font-size: 16px; color: var(--text); margin-bottom: 4px; }
+.empty-state p { font-size: 13px; }
+
+.stats-bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 10px 16px; background: var(--bg); border-top: 1px solid var(--border); font-size: 12px; color: var(--hint); text-align: center; }
+
+.modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1000; display: flex; align-items: flex-end; justify-content: center; }
+.modal.hidden { display: none; }
+.modal-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); }
+.modal-content { position: relative; width: 100%; max-width: 500px; background: var(--bg); border-radius: 16px 16px 0 0; padding: 16px; padding-bottom: 24px; animation: slideUp 0.3s; }
+.modal-handle { width: 36px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 12px; }
+.modal-content h2 { text-align: center; margin-bottom: 12px; font-size: 16px; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.menu-item { display: block; width: 100%; padding: 14px; border: none; background: transparent; font-size: 16px; text-align: left; border-radius: 10px; cursor: pointer; }
+.menu-item:active { background: var(--secondary); }
+.menu-item.cancel { color: var(--hint); text-align: center; margin-top: 8px; }
+.menu-item.danger { color: #e53935; }
+
+.progress-content { text-align: center; }
+.progress-bar { width: 100%; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin: 12px 0; }
+.progress-fill { height: 100%; background: var(--btn); border-radius: 3px; transition: width 0.3s; width: 0; }
