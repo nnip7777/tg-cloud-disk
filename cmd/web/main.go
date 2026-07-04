@@ -33,8 +33,8 @@ func main() {
 		cfg = config.Default()
 	}
 	dbPath := cfg.DBPath
-	if dbPath == "" {
-		dbPath = "tgcloud.db"
+	if dbPath == "" || dbPath == "tgcloud.db" {
+		dbPath = "/root/tg-cloud-disk/tgcloud.db"
 	}
 	db, err = metadata.New(dbPath)
 	if err != nil {
